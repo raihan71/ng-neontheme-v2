@@ -5,7 +5,7 @@ import { RouterLink, RouterLinkActive, Router, NavigationEnd } from '@angular/ro
   standalone: true,
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.component.html',
-  styles: [".active { color: #96c5f3 !important; }"],
+
 })
 export class NavbarComponent {
   currentUrl: any = ''

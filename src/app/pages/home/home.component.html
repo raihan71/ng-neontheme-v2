@@ -1,131 +1,161 @@
-<main>
-  <div class="ht-main">
-    <div id="ht-tm-jumbotron">
-      <div class="jumbotron bg-transparent mb-0 radius-0">
-        <div class="container">
-          <div class="ht-tm-header">
-            <div class="row">
-              <div class="col-xl-6" tabindex="0">
-                @if (!show) {
-                  <app-skeleton page="Home" />
-                } @else {
-                  <h1 class="display-2">
-                    {{ about?.name?.slice(0, -1)
-                    }}<span class="vim-caret">{{ about?.name?.slice(-1) }}</span>
-                  </h1>
-                  <div [innerHtml]="about?.tagLine | sanitizedHtml"></div>
-                  <div [innerHTML]="about?.shortBio | sanitizedHtml"></div>
-                }
-                <div class="text-mono">
-                  <button
-                    class="btn btn-outline-success px-3 my-2 ml-0 text-left"
-                    type="button"
-                    (click)="openModal()"
-                  >
-                    Read More
-                  </button>
-                </div>
-              </div>
-              <div class="col-md-6 col-sm-6 col-xs-6 mx-auto d-none d-md-block d-lg-block">
-                @if (image) {
-                  <img
-                    class="rounded-circle shadow-4-strong img-fluid mx-auto d-block"
-                    [alt]="about?.name"
-                    [ngSrc]="image"
-                    width="300"
-                    height="300"
-                    priority
-                  />
-                }
-              </div>
-            </div>
-          </div>
+<main class="lab-home">
+  <section class="lab-hero" aria-labelledby="hero-title">
+    <canvas class="hero-field" appSpiralField [paused]="paused" aria-hidden="true"></canvas>
+    <div class="system-bar">
+      <span>RN.LABS <span class="muted">/ V.02</span></span
+      ><span class="system-status"
+        >PERSONAL PLAYGROUND <span class="status-dot"></span> ONLINE</span
+      >
+    </div>
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <p class="eyebrow">DEVELOPER. EXPLORER. MAKER.</p>
+        <h1 id="hero-title">
+          Raihan<br /><span>Nismara<span class="title-dot">.</span></span>
+        </h1>
+        <p class="hero-tagline">Let’s build what’s next.</p>
+        <div class="hero-actions">
+          <a class="lab-button primary" routerLink="/project"
+            >EXPLORE MY WORK <span aria-hidden="true">↗</span></a
+          ><button class="lab-button" (click)="openModal()">
+            ABOUT ME <span aria-hidden="true">+</span>
+          </button>
         </div>
       </div>
     </div>
-  </div>
-</main>
+    <div class="field-controls">
+      <span>GENERATIVE FIELD <span class="muted">/ MOVE TO DISSOLVE</span></span>
+      <button
+        (click)="paused = !paused"
+        [attr.aria-pressed]="paused"
+        aria-label="Pause field animation"
+      >
+        {{ paused ? '▶ PLAY' : 'Ⅱ PAUSE' }}
+      </button>
+    </div>
+    <div class="hero-bottom">
+      <span>BASED IN INDONESIA <span class="muted">/ OPEN TO THE WORLD</span></span
+      ><a href="#experiments">SCROLL TO EXPLORE ↓</a>
+    </div>
+  </section>
 
-<div class="container py-5">
-  <h2>Get In Touc<span class="vim-caret">h</span></h2>
-  <div class="ht-tm-codeblock ht-tm-btn-replaceable">
-    <div class="row">
-      <div class="col-md-12">
-        @for (social of socials; track $index) {
-          <a
-            [href]="social.fields?.url"
-            target="_blank"
-            class="ht-tm-element btn btn-outline-light"
-            title="Follow Me On {{ social.fields?.name }}"
-            triggers="mouseenter:mouseleave"
-            placement="end"
-          >
-            <span [class]="'fab fa-' + social.fields?.icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Follow {{ social.fields?.name }}</span>
-          </a>
-        } @empty {
-          <app-skeleton />
+  <section class="experiments-section" id="experiments" aria-labelledby="experiments-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">IDEAS INTO REALITY</p>
+        <h2 id="experiments-title">The playground<span class="title-dot">.</span></h2>
+      </div>
+      <span class="section-index">[ EXPLORE / 01—03 ]</span>
+    </div>
+    <div class="experiment-grid">
+      <a class="experiment-card" routerLink="/project">
+        <div class="experiment-visual visual-project">
+          <span class="visual-label">BUILD / TEST / REPEAT</span>
+          <div class="code-sculpture" aria-hidden="true">&lt;<span>/</span>&gt;</div>
+          <span class="visual-corner">RN—001</span>
+        </div>
+        <div class="experiment-info">
+          <div class="experiment-meta">
+            <span>EXP 001</span><span class="lime">● SHIPPED & SHIPPING</span>
+          </div>
+          <h3>Crafted projects <span aria-hidden="true">↗</span></h3>
+          <p>
+            Ideas made real. A collection of things I’ve designed, built, and put out into the
+            world.
+          </p>
+          <div class="lab-tags"><span>FRONTEND</span><span>EXPERIMENTS</span></div>
+        </div>
+      </a>
+      <a class="experiment-card" routerLink="/work">
+        <div class="experiment-visual visual-work">
+          <span class="visual-label">PROGRESS IS A PROCESS</span>
+          <div class="work-sculpture" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="visual-corner">RN—002</span>
+        </div>
+        <div class="experiment-info">
+          <div class="experiment-meta"><span>EXP 002</span><span>● THE JOURNEY</span></div>
+          <h3>Work in motion <span aria-hidden="true">↗</span></h3>
+          <p>Good people. Interesting challenges. The teams and experiences that shape my craft.</p>
+          <div class="lab-tags"><span>EXPERIENCE</span><span>COLLABORATION</span></div>
+        </div>
+      </a>
+      <a class="experiment-card" routerLink="/blog">
+        <div class="experiment-visual visual-notes">
+          <span class="visual-label">LEARN SOMETHING. SHARE IT.</span>
+          <div class="notes-sculpture" aria-hidden="true">
+            <span>FIELD NOTES</span><b>Aa<span>_</span></b
+            ><span>THOUGHTS IN DEVELOPMENT</span>
+          </div>
+          <span class="visual-corner">RN—003</span>
+        </div>
+        <div class="experiment-info">
+          <div class="experiment-meta"><span>EXP 003</span><span>● IDEAS IN THE OPEN</span></div>
+          <h3>Notes & discoveries <span aria-hidden="true">↗</span></h3>
+          <p>
+            Things I learn along the way. Thoughts on code, the web, and making things that matter.
+          </p>
+          <div class="lab-tags"><span>WRITING</span><span>LEARNING</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+  <section class="contact-section">
+    <div>
+      <p class="eyebrow">GOOD THINGS START WITH A CONVERSATION</p>
+      <h2>Let’s connect<span class="title-dot">.</span></h2>
+    </div>
+    <div class="social-links">
+      @for (social of socials; track $index) {
+        <a [href]="social.fields?.url" target="_blank" rel="noopener noreferrer"
+          >{{ social.fields?.name }} <span aria-hidden="true">↗</span></a
+        >
+      } @empty {
+        <a href="https://www.youtube.com/@codevcast" target="_blank" rel="noopener noreferrer"
+          >Codevcast ↗</a
+        >
+      }
+      <a routerLink="/talk">Talks & sharing <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+<dialog
+  #aboutDialog
+  class="about-dialog"
+  aria-labelledby="about-title"
+  (click)="onModalBackdropClick($event)"
+  (close)="isModalOpen = false"
+>
+  <div class="about-dialog-inner">
+    <div class="experiment-meta">
+      <span>THE PERSON BEHIND THE PIXELS</span
+      ><button class="dialog-close" (click)="closeModal()" aria-label="Close about me">×</button>
+    </div>
+    <div class="about-layout">
+      <div class="about-portrait">
+        <img
+          [src]="image || 'assets/images/raihan.png'"
+          [alt]="about?.name || 'Raihan Nismara'"
+          width="220"
+          height="220"
+        />
+      </div>
+      <div>
+        <h2 id="about-title">{{ about?.name || 'Raihan Nismara' }}</h2>
+        @if (currentWork?.company) {
+          <p class="lime">{{ currentWork.position }} &#64; {{ currentWork.company }}</p>
+        }
+        <div
+          [innerHTML]="
+            about?.fullBio ||
+              about?.shortBio ||
+              'A frontend developer based in Indonesia. I enjoy exploring the web, building thoughtful experiences, and sharing what I learn along the way.'
+              | sanitizedHtml
+          "
+        ></div>
+        @if (about?.tagLine) {
+          <div [innerHTML]="about.tagLine | sanitizedHtml"></div>
         }
       </div>
     </div>
   </div>
-</div>
-<div
-  class="custom-modal-backdrop"
-  [class.show]="isModalOpen"
-  [style.display]="isModalOpen ? 'block' : 'none'"
-></div>
-<!-- Modal -->
-<div
-  class="modal fade bd-example-modal-lg"
-  id="exampleModalCenter"
-  tabindex="-1"
-  role="dialog"
-  aria-labelledby="exampleModalCenterTitle"
-  [class.show]="isModalOpen"
-  [style.display]="isModalOpen ? 'block' : 'none'"
-  [attr.aria-hidden]="!isModalOpen"
-  (click)="onModalBackdropClick($event)"
->
-  <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close text-white" aria-label="Close" (click)="closeModal()">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="col-md-12">
-          <div class="row">
-            <div class="col-md-4 col-sm-12 col-xs-12 align-self-center">
-              <div class="col-md-10 col-sm-6 col-xs-12 mx-auto d-block">
-                @if (image) {
-                  <img
-                    class="rounded-circle shadow-4-strong img-fluid mx-auto d-block"
-                    [alt]="about?.name"
-                    [ngSrc]="image"
-                    width="2067"
-                    height="2067"
-                    priority
-                  />
-                }
-              </div>
-              <div class="col-12 pt-4">
-                <p class="text-center font-weight-bold">{{ about?.name }}</p>
-              </div>
-            </div>
-            <div class="col-md-8 col-sm-12 col-xs-12">
-              @if (currentWork) {
-                <h6 class="font-weight-bold">
-                  {{ currentWork?.position }} &#64; {{ currentWork?.company }}
-                </h6>
-              }
-              <div [innerHTML]="about?.fullBio | sanitizedHtml"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="modal-footer"></div>
-    </div>
-  </div>
-</div>
+</dialog>

@@ -59,19 +59,19 @@ export class DetailComponent implements OnInit {
           content: `${entry['shortDesc']}`,
         });
         this.metaTag.updateTag({
-          name: 'og:site_name',
+          property: 'og:site_name',
           content: `${entry['title']} - Talk by ${import.meta.env['NG_APP_NAME']}`,
         });
         this.metaTag.updateTag({
-          name: 'og:title',
+          property: 'og:title',
           content: `${entry['title']} - Talk by ${import.meta.env['NG_APP_NAME']}`,
         });
         this.metaTag.updateTag({
-          name: 'og:description',
+          property: 'og:description',
           content: `${entry['shortDesc']}`,
         });
         this.metaTag.updateTag({
-          name: 'og:url',
+          property: 'og:url',
           content: `/talk/${this.route.snapshot.paramMap.get('id')}`,
         });
         this.metaTag.updateTag({
